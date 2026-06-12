@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Quote Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 24px;
+            transition: background 0.8s ease;
+        }
+
+        .quote-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            max-width: 580px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: #e2e8f0;
+            line-height: 1;
+            margin-bottom: 10px;
+            font-family: Georgia, serif;
+            user-select: none;
+        }
+
+        .quote-text {
+            font-size: 1.45rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: #1e293b;
+            opacity: 1;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .quote-author {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #64748b;
+            margin-bottom: 40px;
+            display: block;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .new-quote-btn {
+            background-color: #0f172a;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        .new-quote-btn:hover {
+            background-color: #1e293b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.2);
+        }
+
+        .new-quote-btn:active {
+            transform: translateY(0);
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quote-container">
+        <div class="quote-icon">“</div>
+        <p class="quote-text" id="quote">Loading...</p>
+        <span class="quote-author" id="author"></span>
+        <button class="new-quote-btn" id="new-quote-btn">New Quote</button>
+    </div>
+
+    <script>
+        const quotesPool = [
+            { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+            { text: "Make it simple, but significant.", author: "Don Draper" },
+            { text: "Have no fear of perfection - you'll never reach it.", author: "Salvador Dalí" },
+            { text: "Digital design is like painting, except the paint never dries.", author: "Neville Brody" },
+            { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+            { text: "Creativity is intelligence having fun.", author: "Albert Einstein" },
+            { text: "Focus on being productive instead of busy.", author: "Tim Ferriss" },
+            { text: "Strive not to be a success, but rather to be of value.", author: "Albert Einstein" },
+            { text: "Quality is not an act, it is a habit.", author: "Aristotle" },
+            { text: "Action is the foundational key to all success.", author: "Pablo Picasso" }
+        ];
+
+        const gradients = [
+            "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)",
+            "linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)",
+            "linear-gradient(135deg, #fdfbf7 0%, #e1eec3 100%)",
+            "linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%)",
+            "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)"
+        ];
+
+        const quoteText = document.getElementById('quote');
+        const quoteAuthor = document.getElementById('author');
+        const newQuoteBtn = document.getElementById('new-quote-btn');
+
+        let lastQuoteIndex = -1;
+        let lastBgIndex = -1;
+
+        function getRandomElement(array, lastIndex) {
+            let index;
+            do {
+                index = Math.floor(Math.random() * array.length);
+            } while (index === lastIndex && array.length > 1);
+            return { item: array[index], index };
+        }
+
+        function displayQuote() {
+            const quoteData = getRandomElement(quotesPool, lastQuoteIndex);
+            lastQuoteIndex = quoteData.index;
+
+            const bgData = getRandomElement(gradients, lastBgIndex);
+            lastBgIndex = bgData.index;
+
+            quoteText.classList.add('fade');
+            quoteAuthor.classList.add('fade');
+
+            setTimeout(() => {
+                document.body.style.background = bgData.item;
+                quoteText.textContent = quoteData.item.text;
+                quoteAuthor.textContent = quoteData.item.author;
+                
+                quoteText.classList.remove('fade');
+                quoteAuthor.classList.remove('fade');
+            }, 250);
+        }
+
+        newQuoteBtn.addEventListener('click', displayQuote);
+        window.addEventListener('DOMContentLoaded', displayQuote);
+    </script>
+</body>
+</html>
